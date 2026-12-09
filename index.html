@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReliefLink AI – Autonomous Emergency Supply Chain Logistics Swarm</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brandGrad)" />
+              <path d="M16 7L24 11.5V20.5L16 25L8 20.5V11.5L16 7Z" stroke="#E2F1FF" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="16" cy="16" r="3" fill="#38BDF8" />
+              <path d="M16 13V7M18.6 17.5L24 20.5M13.4 17.5L8 20.5" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="brandGrad" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#1D4ED8" />
+                  <stop offset="1" stop-color="#0EA5E9" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ReliefLink <span class="brand-accent">AI</span></span>
+            <span class="brand-sub">Logistics Swarm</span>
+          </div>
+        </div>
+        <button id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="sim-mode-pill" title="Phase 1 runs completely offline with simulated datasets">
+        <span class="pulse-dot"></span>
+        <span>Phase 1 · Simulated Mode</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Command</div>
+        <button class="nav-item active" data-page="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="9" rx="1.5" />
+            <rect x="14" y="3" width="7" height="5" rx="1.5" />
+            <rect x="14" y="12" width="7" height="9" rx="1.5" />
+            <rect x="3" y="16" width="7" height="5" rx="1.5" />
+          </svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item" data-page="emergencies">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <path d="M12 9v4M12 17h.01" stroke-linecap="round" />
+          </svg>
+          <span>Emergency Management</span>
+          <span class="nav-badge" id="nav-badge-emergencies">0</span>
+        </button>
+
+        <div class="nav-group-label">Supply &amp; Network</div>
+        <button class="nav-item" data-page="inventory">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+            <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+          </svg>
+          <span>Supply Inventory</span>
+        </button>
+        <button class="nav-item" data-page="suppliers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" stroke-linecap="round" />
+          </svg>
+          <span>Regional Suppliers</span>
+        </button>
+
+        <div class="nav-group-label">Operations</div>
+        <button class="nav-item" data-page="vehicles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="1" y="3" width="15" height="13" rx="2" />
+            <path d="M16 8h4l3 3v5h-7V8z" />
+            <circle cx="5.5" cy="18.5" r="2.5" />
+            <circle cx="18.5" cy="18.5" r="2.5" />
+          </svg>
+          <span>Vehicle Tracking</span>
+        </button>
+        <button class="nav-item" data-page="routes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="6" cy="19" r="3" />
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+            <circle cx="18" cy="5" r="3" />
+          </svg>
+          <span>Route Planning</span>
+        </button>
+        <button class="nav-item" data-page="orders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+            <rect x="9" y="3" width="6" height="4" rx="1" />
+            <path d="M9 12h6M9 16h4" stroke-linecap="round" />
+          </svg>
+          <span>Relief Orders</span>
+          <span class="nav-badge" id="nav-badge-orders">0</span>
+        </button>
+
+        <div class="nav-group-label">Intelligence</div>
+        <button class="nav-item" data-page="agents">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="3" />
+            <rect x="9" y="9" width="6" height="6" rx="1" />
+            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" stroke-linecap="round" />
+          </svg>
+          <span>AI Agent Control Center</span>
+        </button>
+        <button class="nav-item" data-page="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round" />
+          </svg>
+          <span>Reports &amp; Analytics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="swarm-health-card">
+          <div class="swarm-health-top">
+            <span>Simulated Swarm</span>
+            <span class="status-pill status-success">5/5 Ready</span>
+          </div>
+          <p class="swarm-health-note">Local browser state · No backend or live API keys required.</p>
+          <button id="reset-demo-btn" class="btn btn-ghost btn-sm full-width">Reset Sample Data</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open-btn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 12h18M3 6h18M3 18h18" stroke-linecap="round" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Operations Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Autonomous emergency supply chain monitoring &amp; coordination (Simulated Prototype)</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" stroke-linecap="round" />
+            </svg>
+            <input id="global-search-input" type="search" placeholder="Search zones, vehicles, orders..." aria-label="Global search" />
+          </div>
+          <div class="sim-clock" id="sim-clock" title="Local workstation time">00:00:00</div>
+          <button id="quick-emergency-btn" class="btn btn-primary btn-sm">
+            <span>+ Report Emergency</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Simulation Notice Strip -->
+      <div class="sim-banner" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 16v-4M12 8h.01" stroke-linecap="round" />
+        </svg>
+        <span>
+          <strong>Phase 1 Frontend Prototype:</strong> All telemetry, maps, route advisories, and AI agent alerts use clearly labeled <strong>simulated sample data</strong> running locally in your browser.
+        </span>
+      </div>
+
+      <!-- Dynamic Pages Container -->
+      <main class="content-area">
+
+        <!-- ==================== 1. OVERVIEW ==================== -->
+        <section id="page-overview" class="page-view active">
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-danger">
+              <div class="kpi-header">
+                <span class="kpi-label">Active Emergencies</span>
+                <span class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <path d="M12 9v4M12 17h.01" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-active-emergencies">0</div>
+              <div class="kpi-meta"><span id="kpi-critical-count">0</span> critical severity zones</div>
+            </article>
+
+            <article class="kpi-card kpi-blue">
+              <div class="kpi-header">
+                <span class="kpi-label">Available Supplies</span>
+                <span class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-available-supplies">0</div>
+              <div class="kpi-meta"><span id="kpi-low-stock-count">0</span> categories below threshold</div>
+            </article>
+
+            <article class="kpi-card kpi-amber">
+              <div class="kpi-header">
+                <span class="kpi-label">Pending Deliveries</span>
+                <span class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 6v6l4 2" stroke-linecap="round" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-pending-deliveries">0</div>
+              <div class="kpi-meta"><span id="kpi-in-transit-count">0</span> orders currently en route</div>
+            </article>
+
+            <article class="kpi-card kpi-emerald">
+              <div class="kpi-header">
+                <span class="kpi-label">Available Vehicles</span>
+                <span class="kpi-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <path d="M16 8h4l3 3v5h-7V8z" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </span>
+              </div>
+              <div class="kpi-value" id="kpi-available-vehicles">0</div>
+              <div class="kpi-meta"><span id="kpi-total-vehicles">0</span> total fleet units tracked</div>
+            </article>
+          </div>
+
+          <!-- Map + Simulated AI Alerts -->
+          <div class="grid-2-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Regional Tactical Map <span class="tag tag-sim">SIMULATED MAP</span></h2>
+                  <p class="card-subtitle">Schematic emergency zones, regional hubs, and simulated supply corridors</p>
+                </div>
+                <div class="map-legend">
+                  <span class="legend-item"><i class="dot dot-danger"></i> Emergency</span>
+                  <span class="legend-item"><i class="dot dot-blue"></i> Depot</span>
+                  <span class="legend-item"><i class="dot dot-emerald"></i> Vehicle</span>
+                </div>
+              </div>
+              <div class="map-placeholder" id="tactical-map-container">
+                <svg id="tactical-map-svg" viewBox="0 0 720 340" role="img" aria-label="Simulated regional emergency tactical map">
+                  <defs>
+                    <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="rgba(56,189,248,0.08)" stroke-width="1" />
+                    </pattern>
+                    <radialGradient id="floodZoneGrad" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="rgba(239,68,68,0.28)" />
+                      <stop offset="100%" stop-color="rgba(239,68,68,0)" />
+                    </radialGradient>
+                  </defs>
+                  <rect width="720" height="340" fill="#071124" rx="12" />
+                  <rect width="720" height="340" fill="url(#mapGrid)" rx="12" />
+                  <!-- Simulated River / Coastline -->
+                  <path d="M 0 245 Q 160 205 290 250 T 560 220 T 720 260" fill="none" stroke="rgba(14,165,233,0.32)" stroke-width="16" stroke-linecap="round" />
+                  <path d="M 0 245 Q 160 205 290 250 T 560 220 T 720 260" fill="none" stroke="rgba(56,189,248,0.45)" stroke-width="2" stroke-dasharray="6 4" />
+                  <!-- Dynamic markers injected by JS -->
+                  <g id="map-routes-layer"></g>
+                  <g id="map-nodes-layer"></g>
+                </svg>
+                <div class="map-inspector" id="map-inspector">
+                  <strong>Simulated Zone Inspector:</strong> Click any node on the schematic map to inspect simulated coordinates and status.
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Simulated AI Alerts <span class="tag tag-sim">SIMULATED</span></h2>
+                  <p class="card-subtitle">Rule-based swarm notifications (No live AI API)</p>
+                </div>
+                <button id="simulate-alert-btn" class="btn btn-ghost btn-xs">Generate Sample Alert</button>
+              </div>
+              <div class="alerts-feed" id="overview-alerts-feed"></div>
+            </article>
+          </div>
+
+          <!-- Inventory Overview + Delivery Activities -->
+          <div class="grid-1-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Inventory Overview</h2>
+                  <p class="card-subtitle">Current stock across essential relief categories</p>
+                </div>
+                <button class="btn btn-ghost btn-xs nav-jump" data-target="inventory">Manage Stock →</button>
+              </div>
+              <div class="inventory-overview-body">
+                <div class="chart-wrap">
+                  <canvas id="overview-inventory-chart" width="420" height="210" aria-label="Inventory overview chart"></canvas>
+                </div>
+                <div id="overview-inventory-bars" class="mini-bars"></div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Delivery Activities</h2>
+                  <p class="card-subtitle">Recent simulated fleet &amp; relief order movements</p>
+                </div>
+                <button class="btn btn-ghost btn-xs nav-jump" data-target="orders">All Orders →</button>
+              </div>
+              <div id="overview-delivery-activities" class="activity-timeline"></div>
+            </article>
+          </div>
+
+          <!-- Recent Emergency Reports -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Recent Emergency Reports</h2>
+                <p class="card-subtitle">Latest reported disaster incidents requiring supply coordination</p>
+              </div>
+              <button class="btn btn-ghost btn-xs nav-jump" data-target="emergencies">Open Emergency Management →</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Incident ID</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Severity</th>
+                    <th>Required Supplies</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="overview-emergencies-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== 2. EMERGENCY MANAGEMENT ==================== -->
+        <section id="page-emergencies" class="page-view">
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Report New Emergency</h2>
+                  <p class="card-subtitle">Log an incident and specify required relief supplies</p>
+                </div>
+              </div>
+              <form id="emergency-form" class="form-stack">
+                <div class="form-group">
+                  <label for="em-location">Location / Zone</label>
+                  <input id="em-location" type="text" placeholder="e.g., Coastal District Sector 4" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="em-type">Emergency Type</label>
+                    <select id="em-type" required>
+                      <option value="Flood">Flood</option>
+                      <option value="Cyclone / Storm">Cyclone / Storm</option>
+                      <option value="Earthquake">Earthquake</option>
+                      <option value="Landslide">Landslide</option>
+                      <option value="Supply Disruption">Supply Disruption</option>
+                      <option value="Wildfire">Wildfire</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="em-severity">Severity Level</label>
+                    <select id="em-severity" required>
+                      <option value="Critical">Critical</option>
+                      <option value="High">High</option>
+                      <option value="Moderate">Moderate</option>
+                      <option value="Low">Low</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Required Supplies (Units)</label>
+                  <div class="supply-inputs-grid">
+                    <div>
+                      <span class="mini-label">Food Packs</span>
+                      <input id="em-req-food" type="number" min="0" value="250" />
+                    </div>
+                    <div>
+                      <span class="mini-label">Drinking Water (L)</span>
+                      <input id="em-req-water" type="number" min="0" value="600" />
+                    </div>
+                    <div>
+                      <span class="mini-label">Medical Kits</span>
+                      <input id="em-req-medical" type="number" min="0" value="80" />
+                    </div>
+                    <div>
+                      <span class="mini-label">Blankets</span>
+                      <input id="em-req-blankets" type="number" min="0" value="150" />
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="em-notes">Situation Notes (Optional)</label>
+                  <textarea id="em-notes" rows="2" placeholder="Bridge damaged, road access limited to high-clearance vehicles..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Submit Emergency Report</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Emergency Incident Registry</h2>
+                  <p class="card-subtitle">Monitor active incidents, create relief orders, or mark resolved</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="em-filter-severity" aria-label="Filter by severity">
+                    <option value="all">All Severities</option>
+                    <option value="Critical">Critical</option>
+                    <option value="High">High</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Low">Low</option>
+                  </select>
+                  <select id="em-filter-status" aria-label="Filter by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Active">Active</option>
+                    <option value="Responding">Responding</option>
+                    <option value="Resolved">Resolved</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Location &amp; Notes</th>
+                      <th>Type</th>
+                      <th>Severity</th>
+                      <th>Required Supplies</th>
+                      <th>Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="emergencies-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 3. SUPPLY INVENTORY ==================== -->
+        <section id="page-inventory" class="page-view">
+          <div class="category-cards-grid" id="inventory-category-cards"></div>
+
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Add / Restock Supplies</h2>
+                  <p class="card-subtitle">Update regional depot quantities for core relief items</p>
+                </div>
+              </div>
+              <form id="inventory-form" class="form-stack">
+                <div class="form-group">
+                  <label for="inv-category">Supply Category</label>
+                  <select id="inv-category" required>
+                    <option value="Food">Food</option>
+                    <option value="Drinking Water">Drinking Water</option>
+                    <option value="Medical Kits">Medical Kits</option>
+                    <option value="Blankets">Blankets</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inv-item-name">Item Description</label>
+                  <input id="inv-item-name" type="text" placeholder="e.g., Ready-to-Eat Ration Packs" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="inv-quantity">Quantity</label>
+                    <input id="inv-quantity" type="number" min="1" value="200" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="inv-unit">Unit</label>
+                    <input id="inv-unit" type="text" value="packs" required />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="inv-hub">Depot Location</label>
+                    <select id="inv-hub">
+                      <option value="North Central Hub">North Central Hub</option>
+                      <option value="East Coast Depot">East Coast Depot</option>
+                      <option value="Highland Warehouse">Highland Warehouse</option>
+                      <option value="Metro Logistics Base">Metro Logistics Base</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="inv-threshold">Min Threshold</label>
+                    <input id="inv-threshold" type="number" min="10" value="300" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add / Restock Batch</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Depot Inventory Ledger</h2>
+                  <p class="card-subtitle">Real-time simulated stock balances across relief depots</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="inv-filter-category" aria-label="Filter inventory by category">
+                    <option value="all">All Categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Drinking Water">Drinking Water</option>
+                    <option value="Medical Kits">Medical Kits</option>
+                    <option value="Blankets">Blankets</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>SKU</th>
+                      <th>Category</th>
+                      <th>Item</th>
+                      <th>Depot</th>
+                      <th>Quantity</th>
+                      <th>Status</th>
+                      <th>Quick Adjust</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inventory-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 4. REGIONAL SUPPLIERS ==================== -->
+        <section id="page-suppliers" class="page-view">
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Register Regional Supplier</h2>
+                  <p class="card-subtitle">Onboard a regional warehouse or relief partner (Simulated)</p>
+                </div>
+              </div>
+              <form id="supplier-form" class="form-stack">
+                <div class="form-group">
+                  <label for="sup-name">Supplier Name</label>
+                  <input id="sup-name" type="text" placeholder="e.g., Meridian Relief Provisions" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="sup-region">Region</label>
+                    <input id="sup-region" type="text" placeholder="e.g., Northern Basin" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="sup-category">Primary Supply</label>
+                    <select id="sup-category">
+                      <option value="Food">Food</option>
+                      <option value="Drinking Water">Drinking Water</option>
+                      <option value="Medical Kits">Medical Kits</option>
+                      <option value="Blankets">Blankets</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="sup-capacity">Available Batch Qty</label>
+                    <input id="sup-capacity" type="number" min="50" value="500" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="sup-lead">Est. Lead Time (Sim)</label>
+                    <input id="sup-lead" type="text" value="3.5 hrs" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add Regional Supplier</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Regional Supplier Network <span class="tag tag-sim">SIMULATED</span></h2>
+                  <p class="card-subtitle">Request simulated stock transfers directly into your Supply Inventory</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="sup-filter-category" aria-label="Filter suppliers by category">
+                    <option value="all">All Supplies</option>
+                    <option value="Food">Food</option>
+                    <option value="Drinking Water">Drinking Water</option>
+                    <option value="Medical Kits">Medical Kits</option>
+                    <option value="Blankets">Blankets</option>
+                  </select>
+                </div>
+              </div>
+              <div id="suppliers-grid" class="suppliers-grid"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 5. VEHICLE TRACKING ==================== -->
+        <section id="page-vehicles" class="page-view">
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Register / Dispatch Fleet Unit</h2>
+                  <p class="card-subtitle">Add emergency transport or update simulated telemetry</p>
+                </div>
+              </div>
+              <form id="vehicle-form" class="form-stack">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="veh-id">Vehicle ID</label>
+                    <input id="veh-id" type="text" placeholder="e.g., RLV-209" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="veh-type">Vehicle Class</label>
+                    <select id="veh-type">
+                      <option value="4x4 Relief Truck">4x4 Relief Truck</option>
+                      <option value="Amphibious Carrier">Amphibious Carrier</option>
+                      <option value="Medical Cold-Chain Van">Medical Cold-Chain Van</option>
+                      <option value="Heavy Cargo Convoy">Heavy Cargo Convoy</option>
+                      <option value="Utility Helicopter (Sim)">Utility Helicopter (Sim)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="veh-location">Current Simulated Location</label>
+                  <input id="veh-location" type="text" placeholder="e.g., North Central Hub" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="veh-capacity">Payload Capacity</label>
+                    <input id="veh-capacity" type="text" value="4,500 kg" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="veh-status">Initial Status</label>
+                    <select id="veh-status">
+                      <option value="Available">Available</option>
+                      <option value="Loading">Loading</option>
+                      <option value="En Route">En Route</option>
+                      <option value="Maintenance">Maintenance</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Register Vehicle</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Fleet Telemetry &amp; Delivery Status <span class="tag tag-sim">SIMULATED GPS</span></h2>
+                  <p class="card-subtitle">Track vehicle IDs, locations, capacity, and simulated delivery states</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="veh-filter-status" aria-label="Filter vehicles by status">
+                    <option value="all">All Statuses</option>
+                    <option value="Available">Available</option>
+                    <option value="Loading">Loading</option>
+                    <option value="En Route">En Route</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Maintenance">Maintenance</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Vehicle ID</th>
+                      <th>Class</th>
+                      <th>Simulated Location</th>
+                      <th>Capacity</th>
+                      <th>Cargo / Mission</th>
+                      <th>Sim. Delivery Status</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vehicles-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 6. ROUTE PLANNING ==================== -->
+        <section id="page-routes" class="page-view">
+          <div class="notice-card">
+            <strong>Simulated Route Advisory Notice:</strong> Route statuses, travel times, and flood detours below are <strong>simulated sample scenarios</strong> for Phase 1 demonstration. No live traffic, weather radar, or external mapping API is connected.
+          </div>
+
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Evaluate Simulated Route</h2>
+                  <p class="card-subtitle">Plan origin-to-destination corridor under simulated hazard conditions</p>
+                </div>
+              </div>
+              <form id="route-form" class="form-stack">
+                <div class="form-group">
+                  <label for="rt-origin">Origin Depot</label>
+                  <select id="rt-origin">
+                    <option value="North Central Hub">North Central Hub</option>
+                    <option value="East Coast Depot">East Coast Depot</option>
+                    <option value="Highland Warehouse">Highland Warehouse</option>
+                    <option value="Metro Logistics Base">Metro Logistics Base</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="rt-destination">Destination Zone</label>
+                  <input id="rt-destination" type="text" placeholder="e.g., Riverbend Flood Sector 2" required />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="rt-status">Simulated Corridor Status</label>
+                    <select id="rt-status">
+                      <option value="Clear">Clear</option>
+                      <option value="Rerouted">Rerouted (Detour)</option>
+                      <option value="Restricted">Restricted (4x4 Only)</option>
+                      <option value="Blocked / Flooded">Blocked / Flooded</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="rt-distance">Sim. Distance (km)</label>
+                    <input id="rt-distance" type="number" min="5" value="48" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="rt-advisory">Hazard / Route Notes</label>
+                  <input id="rt-advisory" type="text" placeholder="e.g., Secondary ridge bypass active" />
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add Simulated Route Plan</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Corridor &amp; Route Registry <span class="tag tag-sim">SIMULATED DATA</span></h2>
+                  <p class="card-subtitle">Origin, destination, simulated ETA, and corridor passability status</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="rt-filter-status" aria-label="Filter routes by status">
+                    <option value="all">All Route Statuses</option>
+                    <option value="Clear">Clear</option>
+                    <option value="Rerouted">Rerouted</option>
+                    <option value="Restricted">Restricted</option>
+                    <option value="Blocked / Flooded">Blocked / Flooded</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Route ID</th>
+                      <th>Origin</th>
+                      <th>Destination</th>
+                      <th>Sim. Distance &amp; ETA</th>
+                      <th>Route Status</th>
+                      <th>Simulated Advisory</th>
+                      <th>Toggle Condition</th>
+                    </tr>
+                  </thead>
+                  <tbody id="routes-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 7. AI AGENT CONTROL CENTER ==================== -->
+        <section id="page-agents" class="page-view">
+          <div class="notice-card">
+            <strong>Phase 1 Swarm Simulation Notice:</strong> These 5 specialized agents represent the ReliefLink AI architecture. In Phase 1, all agent states, decisions, and coordination cycles are <strong>locally simulated</strong> — no live AI model or Gemini API is invoked yet.
+          </div>
+
+          <div class="agents-toolbar card">
+            <div class="agents-toolbar-info">
+              <h2 class="card-title">Autonomous Logistics Swarm Orchestrator <span class="tag tag-sim">SIMULATED SWARM</span></h2>
+              <p class="card-subtitle">Inspect each specialist agent's responsibilities, toggle standby/active states, or trigger a deterministic coordination cycle.</p>
+            </div>
+            <div class="agents-toolbar-actions">
+              <button id="run-swarm-cycle-btn" class="btn btn-primary">Run Simulated Swarm Cycle</button>
+              <button id="toggle-all-agents-btn" class="btn btn-ghost">Activate All Agents</button>
+            </div>
+          </div>
+
+          <div id="agents-grid" class="agents-grid"></div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Simulated Swarm Coordination Log</h2>
+                <p class="card-subtitle">Trace of simulated handoffs between specialist agents</p>
+              </div>
+              <button id="clear-agent-logs-btn" class="btn btn-ghost btn-xs">Clear Log</button>
+            </div>
+            <div id="agent-logs-list" class="agent-logs-list"></div>
+          </article>
+        </section>
+
+        <!-- ==================== 8. RELIEF ORDERS ==================== -->
+        <section id="page-orders" class="page-view">
+          <div class="grid-1-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Create Relief Order</h2>
+                  <p class="card-subtitle">Dispatch supplies from depot inventory to an active emergency</p>
+                </div>
+              </div>
+              <form id="order-form" class="form-stack">
+                <div class="form-group">
+                  <label for="ord-emergency">Target Emergency</label>
+                  <select id="ord-emergency" required></select>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="ord-category">Supply Category</label>
+                    <select id="ord-category" required>
+                      <option value="Food">Food</option>
+                      <option value="Drinking Water">Drinking Water</option>
+                      <option value="Medical Kits">Medical Kits</option>
+                      <option value="Blankets">Blankets</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="ord-qty">Quantity</label>
+                    <input id="ord-qty" type="number" min="10" value="150" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="ord-vehicle">Assign Vehicle</label>
+                  <select id="ord-vehicle" required></select>
+                </div>
+                <div class="form-group">
+                  <label for="ord-route">Assigned Route (Simulated)</label>
+                  <select id="ord-route" required></select>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Create &amp; Queue Relief Order</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Relief Orders Queue</h2>
+                  <p class="card-subtitle">Advance order lifecycle from Pending → Dispatched → In Transit → Delivered</p>
+                </div>
+                <div class="filter-controls">
+                  <select id="ord-filter-status" aria-label="Filter orders by status">
+                    <option value="all">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Dispatched">Dispatched</option>
+                    <option value="In Transit">In Transit</option>
+                    <option value="Delivered">Delivered</option>
+                  </select>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Order ID</th>
+                      <th>Target Zone</th>
+                      <th>Cargo</th>
+                      <th>Vehicle</th>
+                      <th>Route</th>
+                      <th>Status</th>
+                      <th>Workflow Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== 9. REPORTS & ANALYTICS ==================== -->
+        <section id="page-reports" class="page-view">
+          <div class="card reports-toolbar">
+            <div>
+              <h2 class="card-title">Logistics Performance &amp; Analytics <span class="tag tag-sim">SIMULATED METRICS</span></h2>
+              <p class="card-subtitle">Aggregated from current local state and Phase 1 sample operational datasets</p>
+            </div>
+            <div class="reports-actions">
+              <button id="export-csv-btn" class="btn btn-ghost btn-sm">Export Summary CSV</button>
+              <button id="export-json-btn" class="btn btn-primary btn-sm">Download JSON Snapshot</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="reports-kpi-grid"></div>
+
+          <div class="grid-1-1">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Supply Stock vs. Emergency Demand</h2>
+                  <p class="card-subtitle">Simulated comparison across the 4 essential supply categories</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="reports-supply-chart" width="480" height="240" aria-label="Supply vs demand chart"></canvas>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Simulated 7-Day Relief Fulfillment</h2>
+                  <p class="card-subtitle">Sample daily dispatched vs. completed relief orders</p>
+                </div>
+              </div>
+              <div class="chart-wrap">
+                <canvas id="reports-trend-chart" width="480" height="240" aria-label="7 day relief fulfillment trend"></canvas>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Category Coverage Summary Table</h2>
+                <p class="card-subtitle">Calculated live from current Supply Inventory and Emergency requests</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Supply Category</th>
+                    <th>Total In Stock</th>
+                    <th>Active Demand</th>
+                    <th>Net Balance</th>
+                    <th>Coverage Ratio</th>
+                    <th>Simulated Readiness</th>
+                  </tr>
+                </thead>
+                <tbody id="reports-summary-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
